@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코딩을 몰라도 만드는 학생지원 앱</title>
+<meta name="description" content="행정 직원 한 사람이 AI와 대화해서 만든 학생 서비스 4종 · 유한대학교 학생복지팀 강연 오프닝 영상">
+<meta property="og:title" content="코딩을 몰라도 만드는 학생지원 앱">
+<meta property="og:description" content="대학생활 앱 · 천원의 아침밥 · 천원매점 · 웰니스스테이션">
+<meta property="og:image" content="poster.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#16202c;--mut:#5b6b7c;--acc:#1668c9;--line:#d5dce5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070d1a;--card:#121d35;--ink:#eef3fa;--mut:#93a3bd;--acc:#5b9cff;--line:#263656}}
+:root[data-theme="dark"]{--bg:#070d1a;--card:#121d35;--ink:#eef3fa;--mut:#93a3bd;--acc:#5b9cff;--line:#263656}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;padding:32px 16px 56px}
+main{max-width:1040px;margin:0 auto}
+.kicker{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:1px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.5px;line-height:1.3;margin:6px 0 8px}
+.lead{color:var(--mut)}
+.player{margin:24px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.chapters{display:flex;flex-wrap:wrap;gap:8px}
+.chapters button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chapters button span{color:var(--mut);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums}
+.chapters button[aria-current="true"]{border-color:var(--acc);color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.svc b{display:block;font-size:17px}
+.svc small{color:var(--mut)}
+footer{margin-top:32px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">유한대학교 학생복지팀 · 강연 오프닝</div>
+  <h1>코딩을 몰라도 만드는 학생지원 앱</h1>
+  <p class="lead">종이 명부와 흩어진 안내를, 행정 직원 한 사람이 AI와 대화해서 앱 4개로 바꿨습니다. 2분 30초 영상으로 정리했습니다.</p>
+
+  <div class="player">
+    <video id="v" src="motion.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  </div>
+
+  <nav class="chapters" id="ch" aria-label="장면 바로가기"></nav>
+
+  <section class="grid">
+    <div class="svc"><b>대학생활 앱 · 유한봇</b><small>안내 14개 탭 + 챗봇 · 방문 12,890회</small></div>
+    <div class="svc"><b>천원의 아침밥</b><small>모바일 신청·현장 확인 · 5,800명</small></div>
+    <div class="svc"><b>천원매점</b><small>신청·수령 확인·재고 · 2,933명</small></div>
+    <div class="svc"><b>웰니스스테이션</b><small>시설 신청·승인 · 10,347건</small></div>
+  </section>
+
+  <footer>운영 수치는 ’26.11.13. 로그 대시보드와 각 서비스 관리자 화면 기준입니다(방문은 페이지뷰, 인쇄비 절감은 대학 내부결재 기준). 설문은 ’26.11.11.~11.13. 무기명 온라인, 응답 63명. 영상 속 앱 화면은 시연 파일 캡처이며 이름·학번은 모두 가상입니다. 해설 음성은 음성 합성으로 만들었습니다.</footer>
+</main>
+<script>
+const CH = [[0, '오프닝'], [11.9, '0원'], [17.6, '결과'], [35.6, '제목'], [41.9, '문제'], [58.0, '앱 4종'], [74.7, '연계'], [88.7, '만드는 법'], [104.8, '검증·개인정보'], [122.1, '학생 반응'], [133.5, '여러분의 학교'], [144.4, '엔딩']];
+const v = document.getElementById('v'), nav = document.getElementById('ch');
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+CH.forEach(([t, n]) => {
+  const b = document.createElement('button');
+  b.innerHTML = `<span>${mmss(t)}</span>${n}`;
+  b.onclick = () => { v.currentTime = t; v.play(); };
+  nav.appendChild(b);
+});
+v.addEventListener('timeupdate', () => {
+  let cur = 0; CH.forEach(([t], i) => { if (v.currentTime >= t - 0.2) cur = i; });
+  [...nav.children].forEach((b, i) => b.setAttribute('aria-current', i === cur));
+});
+</script>
+</body>
+</html>
